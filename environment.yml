@@ -1,0 +1,13 @@
+name: icl-bayes
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  # PyTorch comes from conda-forge so that numpy/scipy/pytorch share one OpenMP runtime
+  # (mixing with `pip install torch` aborts with "OMP: Error #15").
+  # Pinned to 2.14: pytorch 2.15 crashes when training on MPS on macOS 14
+  # ("-[MPSNDArray arrayViewWithShape:strides:]: unrecognized selector").
+  - pytorch=2.14
+  - numpy
+  - scipy
+  - matplotlib

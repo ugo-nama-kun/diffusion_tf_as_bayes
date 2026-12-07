@@ -1,0 +1,51 @@
+training DiT: {'width': 64, 'depth': 4, 'heads': 4}, p=32, steps=20000, device=cpu  (-> checkpoints/dit_b1.5_ctx0.2_sigma0.25.pt)
+  522,113 parameters
+  step    500/20000  bDSM loss 0.5205  (  54.3s)
+  step   1000/20000  bDSM loss 0.2559  (  99.0s)
+  step   1500/20000  bDSM loss 0.2479  ( 146.4s)
+  step   2000/20000  bDSM loss 0.2455  ( 195.1s)
+  step   2500/20000  bDSM loss 0.2427  ( 248.0s)
+  step   3000/20000  bDSM loss 0.2444  ( 297.8s)
+  step   3500/20000  bDSM loss 0.2439  ( 347.0s)
+  step   4000/20000  bDSM loss 0.2425  ( 403.1s)
+  step   4500/20000  bDSM loss 0.2418  ( 459.5s)
+  step   5000/20000  bDSM loss 0.2407  ( 509.2s)
+  step   5500/20000  bDSM loss 0.2416  ( 555.1s)
+  step   6000/20000  bDSM loss 0.2397  ( 604.2s)
+  step   6500/20000  bDSM loss 0.2417  ( 650.7s)
+  step   7000/20000  bDSM loss 0.2411  ( 696.5s)
+  step   7500/20000  bDSM loss 0.2414  ( 747.7s)
+  step   8000/20000  bDSM loss 0.2379  ( 808.2s)
+  step   8500/20000  bDSM loss 0.2411  ( 855.8s)
+  step   9000/20000  bDSM loss 0.2417  ( 903.5s)
+  step   9500/20000  bDSM loss 0.2388  ( 949.0s)
+  step  10000/20000  bDSM loss 0.2382  ( 995.8s)
+  step  10500/20000  bDSM loss 0.2389  (1041.4s)
+  step  11000/20000  bDSM loss 0.2412  (1086.9s)
+  step  11500/20000  bDSM loss 0.2375  (1133.6s)
+  step  12000/20000  bDSM loss 0.2376  (1185.8s)
+  step  12500/20000  bDSM loss 0.2393  (1232.3s)
+  step  13000/20000  bDSM loss 0.2397  (1283.2s)
+  step  13500/20000  bDSM loss 0.2382  (1330.5s)
+  step  14000/20000  bDSM loss 0.2380  (1378.3s)
+  step  14500/20000  bDSM loss 0.2404  (1424.0s)
+  step  15000/20000  bDSM loss 0.2386  (1469.5s)
+  step  15500/20000  bDSM loss 0.2387  (1517.8s)
+  step  16000/20000  bDSM loss 0.2386  (1563.1s)
+  step  16500/20000  bDSM loss 0.2366  (1609.5s)
+  step  17000/20000  bDSM loss 0.2365  (1656.0s)
+  step  17500/20000  bDSM loss 0.2375  (1704.5s)
+  step  18000/20000  bDSM loss 0.2370  (1753.0s)
+  step  18500/20000  bDSM loss 0.2376  (1803.3s)
+  step  19000/20000  bDSM loss 0.2376  (1854.0s)
+  step  19500/20000  bDSM loss 0.2397  (1906.0s)
+  step  20000/20000  bDSM loss 0.2367  (1954.8s)
+evaluation at x* = 1.0 (ambiguous contexts |x| <= 0.2, M = 100):
+    k   mode err    W1 gen  W1 prompt  W1 total
+    0     0.0184    0.0796     1.5568    1.5683
+    1     0.0239    0.0915     1.1743    1.1909
+    2     0.0299    0.1035     1.0478    1.0632
+    4     0.0228    0.0826     0.7061    0.7170
+    8     0.0121    0.0563     0.4634    0.4587
+   16     0.0042    0.0356     0.2844    0.2826
+   32     0.0076    0.0419     0.2309    0.2346
