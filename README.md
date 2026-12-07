@@ -2,6 +2,11 @@
 
 A small synthetic experiment and interactive demo for Fu, Wakayama, Kawata, Nitanda, Lee & Suzuki, **"Diffusion Transformers Are Provably Optimal In-Context Generators"** (arXiv:2610.05333). The structure follows [tf_as_bayes](https://github.com/ugo-nama-kun/tf_as_bayes) (`interactive_demo.py`). That repository shows a Transformer's *point prediction* converging to the Bayes predictor. This one shows a Diffusion Transformer (DiT) *generating samples* from the **posterior predictive distribution**.
 
+Two tasks are included:
+
+- **sign** (default, `--task sign`): a 1-D version of the paper's Appendix J.1 experiment, where the sign of the slope is latent ([Setup](#setup)).
+- **family** (`--task family`): the same task as tf_as_bayes, linear vs tanh with a Gaussian weight prior ([Second task](#second-task-linear-vs-tanh-same-task-as-tf_as_bayes)).
+
 ## Key ideas of the paper
 
 - With finitely many demonstrations, several tasks stay plausible. The natural target for in-context generation is therefore the posterior predictive `P(z* | H_n) = ∫ P(z* | H_n, θ) Π(dθ | H_n)`, not one estimated task. This distribution can be broad or multimodal, and collapsing it to its mean is an error (Sec. 2.2, Fig. 1).
@@ -17,7 +22,7 @@ TV(DiT, true task law)  ≤  TV(DiT, posterior predictive)  +  TV(posterior pred
 
 ## Setup
 
-A 1-D version of the paper's Appendix J.1 experiment: an input–output prompt with `d_x = d_z = 1` and no images.
+The default task (`--task sign`) is a 1-D version of the paper's Appendix J.1 experiment: an input–output prompt with `d_x = d_z = 1` and no images.
 
 | Item | Value |
 |---|---|
@@ -77,7 +82,7 @@ On the first run a model is trained (20000 steps, about 30 min on an Apple M3 CP
 To save a PNG instead of opening a window:
 
 ```bash
-python interactive_demo.py --snapshot 0,1,2,4,8,16 --sign -1
+python interactive_demo.py --snapshot 0,1,2,4,8,16 --hyp -1
 ```
 
 ### Training / evaluation only
@@ -90,7 +95,9 @@ python dit_icl.py train
 python dit_icl.py eval
 ```
 
-`eval` runs 64 test tasks at `x* = 1` with nested ambiguous contexts of each length `k`, drawing 512 samples per task. It reports:
+Add `--task family --mus 3,-3` (or `--mus 3,3`) to train or evaluate the linear/tanh task instead. Each task setting has its own checkpoint name in `checkpoints/`, so the models do not overwrite each other.
+
+`eval` runs 64 test tasks at the probe query (`x* = 1` for sign, `x* = 2` for family) with nested contexts of each length `k`, drawing 512 samples per task. It reports:
 
 - **mode err**: `|Pr_DiT(upper mode) − Pr_exact(upper mode)|`, the paper's right-probability error
 - **W1 gen**: W1 between DiT samples and the exact posterior predictive (pretraining + sampling error)
@@ -118,7 +125,7 @@ Trained with the default settings (20000 steps, ~33 min on an Apple M3 CPU; log 
 Snapshot: one task (`G = −1`) with nested ambiguous contexts. The top row is the main panel and the bottom row the histogram at `x* = 1`:
 
 ```bash
-python interactive_demo.py --snapshot 0,1,2,4,8,16 --sign -1 --seed 1
+python interactive_demo.py --snapshot 0,1,2,4,8,16 --hyp -1 --seed 1
 ```
 
 ![snapshot](results/demo_snapshot.png)
@@ -131,20 +138,87 @@ Interactive window (k = 6, sign still ambiguous):
 
 Each Enter or click takes about 1 s on an M3 CPU (41 × 24 + 600 samples, M = 60). Moving `x*` with ←/→ re-samples the probe for every k in the history, so it takes a few seconds.
 
+## Second task: linear vs tanh (same task as tf_as_bayes)
+
+The same task as tf_as_bayes: the latent hypothesis is the *function family*, and the weight has a Gaussian prior.
+
+| Item | Value |
+|---|---|
+| Hypothesis | family `h ∈ {linear, tanh}`, `Pr = 1/2` each |
+| Task | `z = w φ_h(x) + ε`,  `φ_linear(x) = x`,  `φ_tanh(x) = tanh(x)`,  `w \| h ~ N(μ_h, 1)`,  `ε ~ N(0, 0.1²)` |
+| Priors | `(μ_linear, μ_tanh) = (3, −3)` or `(3, 3)` |
+| Context inputs | `x ~ N(0, 1)`. Half of the training episodes use `x ~ U[−3, 3]` instead, so the model also sees informative contexts |
+| Query | `x* ~ U[−3, 3]` or `N(0, 1)` (half each). Evaluation and the probe use `x* = 2`, where the two families differ most |
+| Exact posterior predictive | conjugate update of `w` per family; family posterior from the marginal likelihood `N(z; μ φ, σ² I + φ φᵀ)` |
+| Differences from the sign task | outputs scaled by `z_scale = 4` inside the model; `t0 = 10⁻⁵` (the noise sd 0.1 is sharp); `k ~ U{0..20}`; M = 100 reverse steps |
+
+Train and run (both checkpoints are included in `checkpoints/`):
+
+```bash
+python dit_icl.py train --task family --mus 3,-3
+```
+
+```bash
+python interactive_demo.py --task family --mus 3,-3
+```
+
+```bash
+python interactive_demo.py --task family --mus 3,3
+```
+
+Enter adds a demonstration with `x ~ N(0, 1)`, click adds one at the clicked `x`, and `1` / `2` start a new task from the linear / tanh family. The other keys are as above.
+
+### Results
+
+Each model trained for 20000 steps (about 75 min each with both runs in parallel on an M3 CPU; logs in [train_log_family_mu3_-3.txt](train_log_family_mu3_-3.txt) and [train_log_family_mu3_3.txt](train_log_family_mu3_3.txt)).
+`python dit_icl.py eval --task family --mus …` at `x* = 2` (64 tasks × 512 samples, M = 100):
+
+| k | μ = (3, −3): mode err | W1 gen | W1 prompt | μ = (3, 3): mode err | W1 gen | W1 prompt |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.019 | 0.240 | 5.257 | 0.030 | 0.180 | 2.450 |
+| 1 | 0.017 | 0.162 | 0.375 | 0.033 | 0.110 | 1.018 |
+| 2 | 0.003 | 0.029 | 0.114 | 0.058 | 0.102 | 0.494 |
+| 3 | 0.007 | 0.032 | 0.100 | 0.045 | 0.087 | 0.331 |
+| 5 | 0.009 | 0.024 | 0.079 | 0.025 | 0.041 | 0.113 |
+| 10 | 0.005 | 0.018 | 0.054 | 0.009 | 0.019 | 0.056 |
+| 20 | 0.006 | 0.016 | 0.030 | 0.007 | 0.017 | 0.030 |
+
+- **μ = (3, −3):** the two families have opposite slopes at the origin, so one demonstration near `x = 0` identifies the family. W1 prompt falls from 5.3 to 0.37 at k = 1.
+- **μ = (3, 3):** both families rise with slope ≈ 3 near the origin and differ only for `|x| ≳ 1`. Identification is gradual, and the predictive at `x* = 2` stays bimodal for the first few demonstrations. The DiT's mode error is largest there (≤ 0.06) but still small, and W1 gen stays well below W1 prompt.
+
+Snapshots (true family tanh, nested contexts; bottom row is the histogram at `x* = 2`):
+
+```bash
+python interactive_demo.py --task family --mus 3,-3 --snapshot 0,1,2,3,5,10 --hyp tanh --out results/demo_family_mu3_-3.png
+```
+
+![family mu 3,-3](results/demo_family_mu3_-3.png)
+
+At k = 0 the DiT generates the prior predictive: an X shape made of both families, bimodal at `x* = 2`. After one demonstration only the tanh branch is left.
+
+```bash
+python interactive_demo.py --task family --mus 3,3 --snapshot 0,1,2,3,5,10 --hyp tanh --out results/demo_family_mu3_3.png
+```
+
+![family mu 3,3](results/demo_family_mu3_3.png)
+
+With demonstrations near the origin (k = 1–3), linear and tanh both fit and Pr(tanh | D) stays around 0.44–0.50. The DiT generates both branches for `|x| > 1`: at `x* = 2` it gives a mode near 3 (tanh saturating) and one near 6 (linear), in the exact proportions. The demonstration at `x ≈ −1.25` (k = 5) rules out linear, and the samples collapse onto the tanh curve.
+
 ## Caveats
 
 - W1 is used instead of TV because TV between samples and a density needs a density estimate. W1 from 512–600 samples has a floor of about 0.01–0.02 from sampling noise alone.
 - The theory's DiT is a specific constructed architecture with output clipping. The model here is an ordinary small DiT trained by SGD. This shows the paper's qualitative claims; it does not test its rates.
 - At `k = 0` the predictive is the prior predictive (the model is trained on `k = 0` too, unlike tf_as_bayes).
-- The query input carries no information about `G` here (the input distribution does not depend on the task), so the `ℓ^qry` term in Eq. (11) is zero.
+- The query input carries no information about the hypothesis in either task (the input distribution does not depend on the task), so the `ℓ^qry` term in Eq. (11) is zero.
 
 ## Files
 
 ```
 dit_icl.py            task, exact posterior predictive, DiT, bDSM training, exponential-Euler sampler, evaluation
 interactive_demo.py   interactive demo (uses dit_icl.py)
-checkpoints/          trained model for the demo
+checkpoints/          trained models (sign task; family task for mus 3,-3 and 3,3)
 results/              snapshot figures
-train_log.txt         training + evaluation log of the checkpoint
+train_log.txt         training + evaluation log of the sign-task checkpoint
+train_log_family_*.txt  training + evaluation logs of the family-task checkpoints
 environment.yml       conda environment
 ```

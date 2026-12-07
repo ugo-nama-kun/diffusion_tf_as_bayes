@@ -1,0 +1,51 @@
+training DiT on task FamilyConfig(families=('linear', 'tanh'), mus=(3.0, 3.0), alphas=(0.5, 0.5), tau=1.0, sigma=0.1, wide_frac=0.5, x_range=3.0, z_scale=4.0, t0=1e-05): {'width': 64, 'depth': 4, 'heads': 4}, p=20, steps=20000, device=cpu  (-> checkpoints/dit_family_linear_tanh_mu3_3_sigma0.1.pt)
+  522,113 parameters
+  step    500/20000  bDSM loss 0.5505  ( 220.5s)
+  step   1000/20000  bDSM loss 0.2823  ( 433.4s)
+  step   1500/20000  bDSM loss 0.2458  ( 643.0s)
+  step   2000/20000  bDSM loss 0.2334  ( 865.2s)
+  step   2500/20000  bDSM loss 0.2235  ( 968.1s)
+  step   3000/20000  bDSM loss 0.2193  (1101.3s)
+  step   3500/20000  bDSM loss 0.2181  (1237.2s)
+  step   4000/20000  bDSM loss 0.2179  (1351.2s)
+  step   4500/20000  bDSM loss 0.2123  (1435.6s)
+  step   5000/20000  bDSM loss 0.2110  (1521.6s)
+  step   5500/20000  bDSM loss 0.2098  (1637.8s)
+  step   6000/20000  bDSM loss 0.2061  (1733.4s)
+  step   6500/20000  bDSM loss 0.2112  (1813.5s)
+  step   7000/20000  bDSM loss 0.2055  (1899.8s)
+  step   7500/20000  bDSM loss 0.2058  (1981.7s)
+  step   8000/20000  bDSM loss 0.2035  (2062.9s)
+  step   8500/20000  bDSM loss 0.2018  (2143.4s)
+  step   9000/20000  bDSM loss 0.2009  (2223.0s)
+  step   9500/20000  bDSM loss 0.1987  (2303.5s)
+  step  10000/20000  bDSM loss 0.1987  (2383.5s)
+  step  10500/20000  bDSM loss 0.1983  (2462.9s)
+  step  11000/20000  bDSM loss 0.1983  (2542.9s)
+  step  11500/20000  bDSM loss 0.1947  (2623.5s)
+  step  12000/20000  bDSM loss 0.1959  (2703.8s)
+  step  12500/20000  bDSM loss 0.1926  (2783.2s)
+  step  13000/20000  bDSM loss 0.1958  (2872.0s)
+  step  13500/20000  bDSM loss 0.1955  (2959.1s)
+  step  14000/20000  bDSM loss 0.1942  (3044.1s)
+  step  14500/20000  bDSM loss 0.1969  (3128.7s)
+  step  15000/20000  bDSM loss 0.1916  (3218.6s)
+  step  15500/20000  bDSM loss 0.1944  (3309.9s)
+  step  16000/20000  bDSM loss 0.1948  (3398.5s)
+  step  16500/20000  bDSM loss 0.1926  (3501.5s)
+  step  17000/20000  bDSM loss 0.1909  (3597.0s)
+  step  17500/20000  bDSM loss 0.1911  (3821.8s)
+  step  18000/20000  bDSM loss 0.1931  (4045.9s)
+  step  18500/20000  bDSM loss 0.1932  (4234.9s)
+  step  19000/20000  bDSM loss 0.1901  (4324.0s)
+  step  19500/20000  bDSM loss 0.1906  (4474.8s)
+  step  20000/20000  bDSM loss 0.1919  (4676.1s)
+evaluation of task family at x* = 2.0 (M = 100):
+    k   mode err    W1 gen  W1 prompt  W1 total
+    0     0.0304    0.1801     2.4495    2.5114
+    1     0.0329    0.1099     1.0176    1.0543
+    2     0.0579    0.1021     0.4942    0.5299
+    3     0.0448    0.0869     0.3309    0.3727
+    5     0.0250    0.0409     0.1125    0.1328
+   10     0.0089    0.0193     0.0555    0.0623
+   20     0.0066    0.0170     0.0296    0.0362
