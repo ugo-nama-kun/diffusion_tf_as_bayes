@@ -1,6 +1,6 @@
 # Diffusion Transformers as in-context posterior-predictive generators: toy demo
 
-A small synthetic experiment and interactive demo for Fu, Wakayama, Kawata, Nitanda, Lee & Suzuki, **"Diffusion Transformers Are Provably Optimal In-Context Generators"** (arXiv:2610.05333). The structure follows [tf_as_bayes](https://github.com/ugo-nama-kun/tf_as_bayes) (`interactive_demo.py`). That repository shows a Transformer's *point prediction* converging to the Bayes predictor. This one shows a Diffusion Transformer (DiT) *generating samples* from the **posterior predictive distribution**.
+A small synthetic experiment and interactive demo for Fu, Wakayama, Kawata, Nitanda, Lee & Suzuki, [**"Diffusion Transformers Are Provably Optimal In-Context Generators"** (arXiv:2610.05333)](https://arxiv.org/abs/2610.05333). The structure follows [tf_as_bayes](https://github.com/ugo-nama-kun/tf_as_bayes) (`interactive_demo.py`). That repository shows a Transformer's *point prediction* converging to the Bayes predictor. This one shows a Diffusion Transformer (DiT) *generating samples* from the **posterior predictive distribution**.
 
 Two tasks are included:
 
